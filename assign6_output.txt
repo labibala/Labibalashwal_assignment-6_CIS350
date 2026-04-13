@@ -1,0 +1,77 @@
+Adjacency List:
+A: (D, 187) (B, 144) (I, 1090) (C, 184) (G, 740) (H, 1391)
+B: (G, 849) (A, 144)
+C: (I, 946) (A, 184) (G, 621)
+D: (F, 2704) (G, 867) (A, 187) (I, 1258)
+E: (F, 337) (H, 1235) (I, 2342)
+F: (D, 2704) (G, 1846) (H, 1464) (E, 337)
+G: (D, 867) (B, 849) (A, 740) (C, 621) (H, 802) (F, 1846)
+H: (G, 802) (F, 1464) (E, 1235) (I, 1121) (A, 1391)
+I: (D, 1258) (A, 1090) (C, 946) (E, 2342) (H, 1121)
+
+Executing Dijkstra's Algorithm from source A:
+Visited A -> A=0, B=144, C=184, D=187, E=INF, F=INF, G=740, H=1391, I=1090
+Visited B -> A=0, B=144, C=184, D=187, E=INF, F=INF, G=740, H=1391, I=1090
+Visited C -> A=0, B=144, C=184, D=187, E=INF, F=INF, G=740, H=1391, I=1090
+Visited D -> A=0, B=144, C=184, D=187, E=INF, F=2891, G=740, H=1391, I=1090
+Visited G -> A=0, B=144, C=184, D=187, E=INF, F=2586, G=740, H=1391, I=1090
+Visited I -> A=0, B=144, C=184, D=187, E=3432, F=2586, G=740, H=1391, I=1090
+Visited H -> A=0, B=144, C=184, D=187, E=2626, F=2586, G=740, H=1391, I=1090
+Visited F -> A=0, B=144, C=184, D=187, E=2626, F=2586, G=740, H=1391, I=1090
+Visited E -> A=0, B=144, C=184, D=187, E=2626, F=2586, G=740, H=1391, I=1090
+
+Final shortest distances from A:
+A : 0
+B : 144
+C : 184
+D : 187
+E : 2626
+F : 2586
+G : 740
+H : 1391
+I : 1090
+
+Executing Prim-Jarnik's Algorithm from start A:
+Start at vertex A
+Add edge A - B (144)
+Add edge A - C (184)
+Add edge A - D (187)
+Add edge C - G (621)
+Add edge G - H (802)
+Add edge C - I (946)
+Add edge H - E (1235)
+Add edge E - F (337)
+
+Prim-Jarnik MST edges:
+A - B = 144
+A - C = 184
+A - D = 187
+H - E = 1235
+E - F = 337
+C - G = 621
+G - H = 802
+C - I = 946
+Total MST weight = 4456
+
+Executing Kruskal's Algorithm:
+Take edge A - B = 144
+Take edge A - C = 184
+Take edge D - A = 187
+Take edge F - E = 337
+Take edge G - C = 621
+Skip edge G - A = 740 (cycle)
+Take edge G - H = 802
+Skip edge G - B = 849 (cycle)
+Skip edge G - D = 867 (cycle)
+Take edge C - I = 946
+Skip edge A - I = 1090 (cycle)
+Skip edge H - I = 1121 (cycle)
+Take edge E - H = 1235
+Skip edge D - I = 1258 (cycle)
+Skip edge H - A = 1391 (cycle)
+Skip edge F - H = 1464 (cycle)
+Skip edge F - G = 1846 (cycle)
+Skip edge E - I = 2342 (cycle)
+Skip edge F - D = 2704 (cycle)
+
+Total MST weight = 4456
